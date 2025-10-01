@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Batik Indonesia</title>
+    <style>
+/* Base/Reset Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Color Palette:
+   Dark Blue: #003366 (Primary Backgrounds, Footer, Table Headers)
+   Medium Blue: #005A9C (Navigation Background)
+   Light Blue: #ADD8E6 (Subtle Accent, Sidebar background)
+   Lighter Blue: #E6F3FA (Body background, Table stripe)
+   White: #fff (Text on dark backgrounds)
+   Text Color: #111 (Dark text on light backgrounds)
+   Accent/Border: #4682B4 (Steel Blue - for highlights/borders)
+*/
+
+body {
+    /* Changed from #f9f3e9 (beige) to a very light blue */
+    background-color: #E6F3FA;
+    /* Keeping text dark for contrast */
+    color: #111;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styles */
+header {
+    /* Changed from blue/deep blue to a gradient of dark blue */
+    background: linear-gradient(to right, #003366, #005A9C);
+    color: #fff;
+    padding: 20px 0;
+    /* Accent border changed to Steel Blue */
+    border-bottom: 5px solid #4682B4;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Header Pattern Overlay (Changing the gold color in the SVG) */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Changing the fill color in the SVG from gold to a light blue */
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ADD8E6' fill-opacity='0.2' fill-rule='evenodd'/%3E%3C/svg%3E");
+    opacity: 0.2;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo i {
+    margin-right: 10px;
+    /* Accent color changed from gold to a light blue */
+    color: #ADD8E6;
+}
+
+/* Navigation Styles */
+nav {
+    /* Changed to medium blue */
+    background-color: #005A9C;
+    padding: 10px 0;
+    /* Border changed to a slightly brighter blue */
+    border-bottom: 3px solid #4682B4;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    justify-content: center;
+}
+
+nav li {
+    margin: 0 15px;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 3px;
+    transition: all 0.3s;
+    display: block;
+    cursor: pointer;
+}
+
+nav a:hover, nav a.active {
+    /* Changed from black to a darker blue for hover effect */
+    background-color: #003366;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Main Content Styles */
+.main-content {
+    display: flex;
+    margin: 20px 0;
+    gap: 20px;
+}
+
+.sidebar {
+    flex: 1;
+    /* Changed from beige to light blue */
+    background-color: #ADD8E6;
+    padding: 20px;
+    border-radius: 5px;
+    /* Shadow adjusted to be blue */
+    box-shadow: 0 2px 5px rgba(0, 51, 102, 0.1);
+    /* Border changed to a distinct dark blue */
+    border-left: 5px solid #003366;
+}
+
+.sidebar h3 {
+    /* Changed from bright blue to dark blue */
+    color: #003366;
+    margin-bottom: 15px;
+    padding-bottom: 5px;
+    /* Accent border changed to a medium blue */
+    border-bottom: 2px solid #4682B4;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 10px;
+    padding-left: 15px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.sidebar li:hover {
+    /* Hover color changed from black to a deeper blue */
+    color: #005A9C;
+    transform: translateX(5px);
+}
+
+.sidebar li::before {
+    /* Bullet point color changed from black to a medium blue */
+    content: "•";
+    color: #005A9C;
+    position: absolute;
+    left: 0;
+}
+
+.content {
+    flex: 3;
+    /* White is kept for the main content area for best readability */
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.content h2 {
+    /* Changed from black to dark blue */
+    color: #003366;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    /* Accent border changed to a medium blue */
+    border-bottom: 2px solid #4682B4;
+}
+
+.content-section {
+    display: none;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Table Styles */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ADD8E6; /* Lighter blue border */
+}
+
+th {
+    /* Changed from black to dark blue */
+    background-color: #003366;
+    color: white;
+}
+
+tr:nth-child(even) {
+    /* Changed from beige to a very light blue for stripe */
+    background-color: #E6F3FA;
+}
+
+tr:hover {
+    /* Hover color changed from light beige to a light-medium blue */
+    background-color: #ADD8E6;
+}
+
+/* Footer Styles */
+footer {
+    /* Changed from black gradient to a solid dark blue */
+    background: #003366;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 30px;
+    /* Border changed from gold to medium blue */
+    border-top: 5px solid #4682B4;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.footer-info {
+    text-align: right;
+}
+
+/* Gallery Styles (No colors to change here, but hover effect uses light blue) */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.gallery-item {
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Contact Form Styles */
+.contact-form {
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ADD8E6; /* Light blue border */
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+.form-group textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.btn {
+    /* Changed from black to dark blue */
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    /* Changed from black to a medium blue */
+    background-color: #005A9C;
+}
+
+/* Responsive Design (No color changes needed here, only layout) */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .header-content, .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+    }
+
+    nav li {
+        margin: 5px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+}
+</style>
+</head>
+<body>
+    <header id="home">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="download.png" width="50" style="border-radius: 70%;">
+
+                </div>
+                <div class="header-info">                                                           
+                    <h1>Warisan Budaya Indonesia</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="home-content">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="jenis-batik-content">Jenis Batik</a></li>
+                <li><a href="#" class="nav-link" data-target="sejarah-content">Sejarah</a></li>
+                <li><a href="#" class="nav-link" data-target="galeri-content">Galeri</a></li>
+                <li><a href="#" class="nav-link" data-target="kontak-content">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <aside class="sidebar">
+                <h3>Jenis Batik</h3>
+                <ul>
+                    <li>Batik Pekalongan</li>
+                    <li>Batik Solo</li>
+                    <li>Batik Yogyakarta</li>
+                    <li>Batik Cirebon</li>
+                    <li>Batik Madura</li>
+                    <li>Batik Bali</li>
+                </ul>
+                
+                <h3>Motif Populer</h3>
+                <ul>
+                    <li>Parang</li>
+                    <li>Kawung</li>
+                    <li>Mega Mendung</li>
+                    <li>Truntum</li>
+                    <li>Sido Asih</li>
+                </ul>
+            </aside>
+
+            <main class="content">
+                <!-- Home Content -->
+                <section id="home-content" class="content-section active">
+                    <h2>Selamat Datang di Batik Nusantara</h2>
+                    <p>Batik adalah warisan budaya Indonesia yang telah diakui UNESCO sebagai Warisan Kemanusiaan untuk Budaya Lisan dan Nonbendawi. Kesenian batik telah ada sejak zaman kerajaan Majapahit dan terus berkembang hingga sekarang.</p>
+                    
+                    <p>Setiap daerah di Indonesia memiliki ciri khas motif dan warna batik yang berbeda, mencerminkan kekayaan budaya nusantara. Proses pembuatan batik tradisional memerlukan ketelitian dan kesabaran yang tinggi, mulai dari pembuatan pola hingga pewarnaan.</p>
+                    
+                    <h2>Koleksi Batik Terbaru</h2>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nama</th>
+                                <th>Artikel</th>
+                                <th>Baku Tama</th>
+                                <th>About</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Batik Parang Rusak</td>
+                                <td>Batik Klasik</td>
+                                <td>Yogyakarta</td>
+                                <td>Motif dengan filosofi perjuangan</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Mega Mendung</td>
+                                <td>Batik Pesisir</td>
+                                <td>Cirebon</td>
+                                <td>Motif awan dengan warna cerah</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Kawung</td>
+                                <td>Batik Keraton</td>
+                                <td>Solo</td>
+                                <td>Motif geometris berbentuk bulatan</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Tujuh Rupa</td>
+                                <td>Batik Pesisir</td>
+                                <td>Pekalongan</td>
+                                <td>Motif flora dan fauna yang beragam</td>
+                            </tr>
+                            <tr>
+                                <td>Batik Sidomukti</td>
+                                <td>Batik Keraton</td>
+                                <td>Yogyakarta</td>
+                                <td>Motif dengan harapan kemakmuran</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- Jenis Batik Content -->
+                <section id="jenis-batik-content" class="content-section">
+                    <h2>Jenis-Jenis Batik Indonesia</h2>
+                    <p>Indonesia memiliki beragam jenis batik yang berasal dari berbagai daerah. Setiap jenis batik memiliki ciri khas dan keunikan tersendiri.</p>
+                    
+                    <h3>Batik Pekalongan</h3>
+                    <p>Batik Pekalongan dikenal dengan motifnya yang cerah dan beragam, seringkali menggambarkan flora dan fauna. Batik ini dipengaruhi oleh budaya Tionghoa dan Belanda.</p>
+                    
+                    <h3>Batik Solo</h3>
+                    <p>Batik Solo memiliki warna dasar coklat soga dan motif tradisional seperti parang, kawung, dan sidomukti. Batik Solo dikenal dengan kualitasnya yang tinggi.</p>
+                    
+                    <h3>Batik Yogyakarta</h3>
+                    <p>Batik Yogyakarta memiliki warna dasar putih, hitam, dan coklat dengan motif geometris yang khas. Motifnya sering kali memiliki makna filosofis yang dalam.</p>
+                    
+                    <h3>Batik Cirebon</h3>
+                    <p>Batik Cirebon terkenal dengan motif mega mendung yang menggambarkan awan hujan. Batik ini memiliki pengaruh kuat dari budaya Tionghoa.</p>
+                </section>
+
+                <!-- Sejarah Content -->
+              <section id="sejarah-content" class="content-section">
+    <h2>Sejarah Batik Indonesia</h2>
+    <p>
+        Batik adalah mahakarya seni rupa tekstil tradisional Indonesia yang sarat akan filosofi, di mana proses pewarnaan kainnya melibatkan teknik resistensi dengan menggunakan **lilin panas (malam)**. Akar kebudayaan ini berpusat di **Pulau Jawa**, menjadikannya identitas kultural yang tak terpisahkan dari peradaban Nusantara.
+    </p>
+
+    <p>
+        Kesenian membatik telah terpatri kuat sejak era **Majapahit**, mencapai puncak kehalusan artistiknya di lingkungan **keraton**, terutama di Yogyakarta dan Solo. Pada masa awal ini, **Batik Tulis**—yang memerlukan ketelitian tinggi melalui penorehan **canting**—berfungsi sebagai penanda status sosial dan kekuasaan, dengan motif-motif tertentu hanya diperbolehkan untuk dikenakan oleh keluarga bangsawan.
+    </p>
+
+    <p>
+        Setelah melampaui batas-batas keraton, seni batik mulai diadaptasi oleh masyarakat luas, memunculkan gaya **Batik Pesisir** yang lebih dinamis dan kaya warna, menunjukkan akulturasi budaya setempat. Lompatan besar dalam produksi terjadi pasca Perang Dunia I dengan penemuan **Batik Cap**, yaitu penggunaan stempel tembaga, yang memungkinkan produksi masif dan dijangkau oleh semua lapisan masyarakat.
+    </p>
+
+    <h3>Pengakuan Global</h3>
+    <p>
+        Puncak pengakuan internasional dicapai pada **2 Oktober 2009**, ketika **UNESCO** secara resmi menetapkan Batik Indonesia sebagai **Warisan Budaya Takbenda Dunia**. Penetapan tersebut menggarisbawahi nilai intrinsik batik sebagai warisan kemanusiaan, yang kemudian diabadikan setiap tahun melalui **Hari Batik Nasional**.
+    </p>
+</section>
+
+                <!-- Galeri Content -->
+                <section id="galeri-content" class="content-section">
+                    <h2>Galeri Batik</h2>
+                    <p>Berikut adalah beberapa jenis koleksi gambar batik dari berbagai daerah di Indonesia:</p>
+                    
+                    <div class="gallery">
+                        <div class="gallery-item">
+                            <img src="ChatGPT Image Sep 29, 2025, 07_41_46 PM.png" alt="Batik Pekalongan">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="4f7b8ca5-4fbf-44c6-b849-9ed243709e3b.jpg" alt="Batik Solo">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="6e243f0d-7232-4c94-bd56-1994ecee23ff.jpg" alt="Batik Yogyakarta">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="cc8cbbd4-8492-4988-a429-fdf9499ece43.jpg" alt="Batik Cirebon">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="0599707b-6bde-4503-a985-00c2a07a9795.jpg" alt="Batik Madura">
+                        </div>
+                        <div class="gallery-item">
+                            <img src="af110f38-2b01-4d68-aab0-8a10675c163d.jpg" alt="Batik Bali">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Kontak Content -->
+               <section id="kontak-content" class="content-section">
+                    <h2>Hubungi Kami</h2>
+                    <p>Jika Anda memiliki pertanyaan tentang batik atau ingin memesan produk batik, silakan hubungi kami melalui form di bawah ini:</p>
+                    
+                    <div class="contact-form">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" placeholder="Masukkan nama lengkap">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Masukkan alamat email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subjek</label>
+                            <input type="text" id="subject" placeholder="Masukkan subjek pesan">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" placeholder="Tulis pesan Anda di sini"></textarea>
+                        </div>
+                        
+                        <button class="btn">Kirim Pesan</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    Batik Nusantara
+                </div>
+                <div class="footer-info">
+                    <p>Melestarikan Warisan Budaya Indonesia</p>
+                    <p>Jalan Ikan Piranha Atas 65142</p>
+                    <p>Telp.(0341)478195,Fax(0341)477087,</p>
+                       <P> E-mail : info@smkn5malang.sch.id</P>
+                         http://www.smkn5malang.sch.id Malang 65142</p>
+                    <p>© 2025 - All Rights Reserved</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fungsi untuk navigasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Hapus kelas active dari semua link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Tambahkan kelas active ke link yang diklik
+                    this.classList.add('active');
+                    
+                    // Sembunyikan semua konten
+                    const contentSections = document.querySelectorAll('.content-section');
+                    contentSections.forEach(section => {
+                        section.classList.remove('active');
+                    });
+                    
+                    // Tampilkan konten yang sesuai
+                    const targetId = this.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
